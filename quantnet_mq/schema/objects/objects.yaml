@@ -313,6 +313,8 @@ components:
             - FAILED
             - QUEUED
             - RUNNING
+            - PAUSED
+            - RESOURCE_BUSY
         reason:
           type: string
         message:
@@ -384,3 +386,30 @@ components:
           type: boolean
         prefill_cost_per_pair:
           type: integer
+    LongLivedSchedule:
+      title: LongLivedSchedule
+      type: object
+      required:
+        - duration_sec
+        - interval_sec
+      properties:
+        duration_sec:
+          type: number
+        interval_sec:
+          type: number
+        max_iterations:
+          type: integer
+        on_out_of_spec:
+          type: string
+          enum:
+            - pause
+            - continue
+            - fail
+        execution_mode:
+          type: string
+          enum:
+            - periodic_burst
+            - continuous_resident
+        tick_ttl_sec:
+          type: integer
+          minimum: 0

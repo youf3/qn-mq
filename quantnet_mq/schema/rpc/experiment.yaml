@@ -68,6 +68,36 @@ components:
       messageId: experiment.cancelResponse.message
       payload:
         "$ref": "#/components/schemas/CancelResponse"
+    StartResidentMessage:
+      name: StartResidentMessage
+      messageId: experiment.startResident.message
+      payload:
+        "$ref": "#/components/schemas/StartResident"
+    StartResidentResponseMessage:
+      name: StartResidentResponseMessage
+      messageId: experiment.startResidentResponse.message
+      payload:
+        "$ref": "#/components/schemas/StartResidentResponse"
+    CheckResidentMessage:
+      name: CheckResidentMessage
+      messageId: experiment.checkResident.message
+      payload:
+        "$ref": "#/components/schemas/CheckResident"
+    CheckResidentResponseMessage:
+      name: CheckResidentResponseMessage
+      messageId: experiment.checkResidentResponse.message
+      payload:
+        "$ref": "#/components/schemas/CheckResidentResponse"
+    StopResidentMessage:
+      name: StopResidentMessage
+      messageId: experiment.stopResident.message
+      payload:
+        "$ref": "#/components/schemas/StopResident"
+    StopResidentResponseMessage:
+      name: StopResidentResponseMessage
+      messageId: experiment.stopResidentResponse.message
+      payload:
+        "$ref": "#/components/schemas/StopResidentResponse"
   schemas:    
     Submit:
       title: submit
@@ -251,13 +281,19 @@ components:
       title: cleanUp
       type: object
       required:
-      - expid
       - agentId
       properties:
+        cmd:
+          type: string
         expid:
           type: string
         agentId:
           type: string
+        payload:
+          type: object
+          properties:
+            expid:
+              type: string
     CleanUpResponse:
       title: cleanUpResponse
       type: object
@@ -266,6 +302,105 @@ components:
       properties:
         status:
           $ref: "qn-schema:objects/objects.yaml#/components/schemas/Status"
+    StartResident:
+      title: startResident
+      type: object
+      required:
+      - cmd
+      - agentId
+      - payload
+      properties:
+        cmd:
+          type: string
+        agentId:
+          type: string
+        payload:
+          type: object
+          required:
+          - exp_id
+          - expName
+          properties:
+            exp_id:
+              type: string
+            expName:
+              type: string
+            className:
+              type: string
+            parameters:
+              type: array
+              items:
+                $ref: "qn-schema:objects/objects.yaml#/components/schemas/Parameter"
+    StartResidentResponse:
+      title: startResidentResponse
+      type: object
+      required:
+      - status
+      - expid
+      properties:
+        status:
+          $ref: "qn-schema:objects/objects.yaml#/components/schemas/Status"
+        expid:
+          type: string
+    CheckResident:
+      title: checkResident
+      type: object
+      required:
+      - cmd
+      - agentId
+      - payload
+      properties:
+        cmd:
+          type: string
+        agentId:
+          type: string
+        payload:
+          type: object
+          required:
+          - exp_id
+          properties:
+            exp_id:
+              type: string
+    CheckResidentResponse:
+      title: checkResidentResponse
+      type: object
+      required:
+      - status
+      - result
+      properties:
+        status:
+          $ref: "qn-schema:objects/objects.yaml#/components/schemas/Status"
+        result:
+          type: object
+    StopResident:
+      title: stopResident
+      type: object
+      required:
+      - cmd
+      - agentId
+      - payload
+      properties:
+        cmd:
+          type: string
+        agentId:
+          type: string
+        payload:
+          type: object
+          required:
+          - exp_id
+          properties:
+            exp_id:
+              type: string
+    StopResidentResponse:
+      title: stopResidentResponse
+      type: object
+      required:
+      - status
+      - result
+      properties:
+        status:
+          $ref: "qn-schema:objects/objects.yaml#/components/schemas/Status"
+        result:
+          type: object
     ExperimentRecord:
       title: experimentRecord
       type: object

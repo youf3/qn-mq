@@ -38,6 +38,8 @@ class Code(IntEnum):
     FAILED = 6
     QUEUED = 7
     RUNNING = 8
+    PAUSED = 9
+    RESOURCE_BUSY = 10
 
 
 class EventType(str, Enum):
@@ -50,3 +52,5 @@ class EventType(str, Enum):
     AGENT_TASK_SCHEDULER_PHASE = "agentTaskSchedulerPhase"
     AGENT_TASK_SCHEDULER_TASK = "agentTaskSchedulerTask"
     AGENT_TASK_RESULT = "agentTaskResult"
+    LINK_STATE_UPDATE = "linkStateUpdate"
+    EXPERIMENT_TICK = "experimentTick"

@@ -37,6 +37,7 @@ components:
             - agentTaskSchedulerTask
             - agentTaskResult
             - linkStateUpdate
+            - experimentTick
         value:
           oneOf:
           - type: string
