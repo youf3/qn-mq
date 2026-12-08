@@ -29,7 +29,12 @@ class RPCServer:
         self._mqtt_client_username = kwargs.get("username", "")
         self._mqtt_client_password = kwargs.get("password", "")
         self._mqtt_broker_host = kwargs.get("host", "127.0.0.1")
-        self._mqtt_broker_port = kwargs.get("port", 1883)
+        self._mqtt_broker_port = int(kwargs.get("port", 1883))
+        self._mqtt_tls = bool(kwargs.get("tls", False))
+        self._mqtt_ca_certs = kwargs.get("ca_certs") or None
+        self._mqtt_certfile = kwargs.get("certfile") or None
+        self._mqtt_keyfile = kwargs.get("keyfile") or None
+        self._mqtt_tls_insecure = bool(kwargs.get("tls_insecure", False))
         self._mqttclient = None
         self._extra_subscriptions = []  # Track extra topics for reconnection
 
@@ -160,10 +165,24 @@ class RPCServer:
         self._mqttclient.on_message = self.on_message
         self._mqttclient.on_disconnect = self.on_disconnect
         self._mqttclient.on_subscribe = self.on_subscribe
-        self._mqttclient.set_auth_credentials(self._mqtt_client_username,
-                                              self._mqtt_client_password)
-        await self._mqttclient.connect(host=self._mqtt_broker_host,
-                                       port=self._mqtt_broker_port)
+        if self._mqtt_client_username:
+            self._mqttclient.set_auth_credentials(
+                self._mqtt_client_username,
+                self._mqtt_client_password,
+            )
+        ssl_ctx = False
+        if self._mqtt_tls or self._mqtt_ca_certs or self._mqtt_certfile:
+            ssl_ctx = self._mqttclient.configure_tls(
+                ca_certs=self._mqtt_ca_certs,
+                certfile=self._mqtt_certfile,
+                keyfile=self._mqtt_keyfile,
+                tls_insecure=self._mqtt_tls_insecure,
+            )
+        await self._mqttclient.connect(
+            host=self._mqtt_broker_host,
+            port=self._mqtt_broker_port,
+            ssl=ssl_ctx,
+        )
         #self._mqttclient.subscribe(self._topic, 2)
 
     def _stop_mqttclient(self):

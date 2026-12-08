@@ -1,4 +1,5 @@
 import socket
+import ssl
 from gmqtt import Client
 from gmqtt.mqtt.constants import PubRecReasonCode
 from quantnet_mq import MQTTClientInterface
@@ -10,7 +11,19 @@ PubRecReasonCode
 class MQTTClient(MQTTClientInterface, Client):
     def __init__(self, client_id, clean_session=True, optimistic_acknowledgement=True,
                  will_message=None, **kwargs):
+        self._ssl_ctx = None
         super(MQTTClient, self).__init__(client_id, clean_session, optimistic_acknowledgement, will_message, **kwargs)
+
+    def configure_tls(self, ca_certs=None, certfile=None, keyfile=None, tls_insecure=False):
+        """Build and store an SSLContext for MQTTS broker connections."""
+        ctx = ssl.create_default_context(ssl.Purpose.SERVER_AUTH, cafile=ca_certs)
+        if certfile:
+            ctx.load_cert_chain(certfile=certfile, keyfile=keyfile)
+        if tls_insecure:
+            ctx.check_hostname = False
+            ctx.verify_mode = ssl.CERT_NONE
+        self._ssl_ctx = ctx
+        return ctx
 
     async def _create_connection(self, host, port, ssl, clean_session, keepalive):
         connection = await super(MQTTClient, self)._create_connection(
@@ -47,5 +60,5 @@ class MQTTClient(MQTTClientInterface, Client):
         pass
 
     def set_ca(self, capath):
-        """ TODO setup the ca """
-        pass
+        """Configure CA certificate bundle for TLS connections."""
+        return self.configure_tls(ca_certs=capath)
