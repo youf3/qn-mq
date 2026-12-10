@@ -121,3 +121,5 @@ class MsgServer:
             raise TypeError("The cb must be callable")
 
         self._topic_handlers[topic] = TopicHandler(topic, cb)
+        if self._mqttclient is not None and getattr(self._mqttclient, "is_connected", False):
+            self._mqttclient.subscribe(topic, 2)

@@ -282,12 +282,6 @@ components:
                   type: string
                 schedule:
                   $ref: "qn-schema:objects/objects.yaml#/components/schemas/LongLivedSchedule"
-                limit:
-                  type: integer
-                offset:
-                  type: integer
-                since_seq:
-                  type: integer
     ExperimentResponse:
       title:  agentExperimentResponse
       type: object
@@ -300,14 +294,6 @@ components:
           type: array
           items:
             type: object
-        ticks:
-          type: array
-          items:
-            type: object
-        total:
-          type: integer
-        summary:
-          type: object
     ExperimentControl:
       title: experimentControl
       type: object
@@ -333,6 +319,8 @@ components:
               type: integer
             since_seq:
               type: integer
+            yield_nodes:
+              type: boolean
     ExperimentControlResponse:
       title: experimentControlResponse
       type: object

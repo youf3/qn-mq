@@ -68,44 +68,34 @@ components:
       messageId: experiment.cancelResponse.message
       payload:
         "$ref": "#/components/schemas/CancelResponse"
-    StartResidentMessage:
-      name: StartResidentMessage
-      messageId: experiment.startResident.message
+    PauseMessage:
+      name: PauseMessage
+      messageId: experiment.pause.message
       payload:
-        "$ref": "#/components/schemas/StartResident"
-    StartResidentResponseMessage:
-      name: StartResidentResponseMessage
-      messageId: experiment.startResidentResponse.message
+        "$ref": "#/components/schemas/Pause"
+    PauseResponseMessage:
+      name: PauseResponseMessage
+      messageId: experiment.pauseResponse.message
       payload:
-        "$ref": "#/components/schemas/StartResidentResponse"
-    CheckResidentMessage:
-      name: CheckResidentMessage
-      messageId: experiment.checkResident.message
+        "$ref": "#/components/schemas/PauseResponse"
+    ResumeMessage:
+      name: ResumeMessage
+      messageId: experiment.resume.message
       payload:
-        "$ref": "#/components/schemas/CheckResident"
-    CheckResidentResponseMessage:
-      name: CheckResidentResponseMessage
-      messageId: experiment.checkResidentResponse.message
+        "$ref": "#/components/schemas/Resume"
+    ResumeResponseMessage:
+      name: ResumeResponseMessage
+      messageId: experiment.resumeResponse.message
       payload:
-        "$ref": "#/components/schemas/CheckResidentResponse"
-    StopResidentMessage:
-      name: StopResidentMessage
-      messageId: experiment.stopResident.message
-      payload:
-        "$ref": "#/components/schemas/StopResident"
-    StopResidentResponseMessage:
-      name: StopResidentResponseMessage
-      messageId: experiment.stopResidentResponse.message
-      payload:
-        "$ref": "#/components/schemas/StopResidentResponse"
+        "$ref": "#/components/schemas/ResumeResponse"
   schemas:    
     Submit:
       title: submit
       type: object
       required:
-      - cmd      
+      - cmd
       - agentId
-      - payload      
+      - payload
       properties:
         cmd:
           type: string
@@ -116,7 +106,6 @@ components:
           required:
           - type
           - exp_id
-          - timeslotBase
           - allocations
           properties:
             type:
@@ -133,9 +122,10 @@ components:
                 required:
                 - expName
                 - parameters
-                - timeSlot
                 properties:
                   expName:
+                    type: string
+                  className:
                     type: string
                   parameters:
                     type: array
@@ -145,6 +135,37 @@ components:
                     type: array
                     items:
                       type: integer
+            schedule:
+              type: object
+              required:
+              - execution_mode
+              - t0_ts
+              - interval_sec
+              - duration_sec
+              - epoch
+              properties:
+                execution_mode:
+                  type: string
+                t0_ts:
+                  type: number
+                interval_sec:
+                  type: number
+                duration_sec:
+                  type: number
+                seq_dur_sec:
+                  type: number
+                max_iterations:
+                  type: integer
+                epoch:
+                  type: integer
+                start_k:
+                  type: integer
+                completed_ticks:
+                  type: integer
+                allow_interleaving:
+                  type: boolean
+                on_out_of_spec:
+                  type: string
     SubmitResponse:
       title: submitResponse
       type: object
@@ -156,12 +177,24 @@ components:
           $ref: "qn-schema:objects/objects.yaml#/components/schemas/Status"
         expid:
           type: string
+        t0_ts:
+          type: number
     GetState:
       title: getState
-      type: object      
+      type: object
+      required:
+      - cmd
+      - agentId
       properties:
+        cmd:
+          type: string
         agentId:
           type: string
+        payload:
+          type: object
+          properties:
+            exp_id:
+              type: string
     GetStateResponse:
       title: getStateResponse
       type: object
@@ -171,8 +204,10 @@ components:
       properties:
         status:
           $ref: "qn-schema:objects/objects.yaml#/components/schemas/Status"
-        state:
+        exp_id:
           type: string
+        state:
+          type: object
     GetResult:
       title: getResult
       type: object
@@ -273,10 +308,14 @@ components:
       title: cancelResponse
       type: object
       required:
-      - status      
+      - status
       properties:
         status:
-          $ref: "qn-schema:objects/objects.yaml#/components/schemas/Status"        
+          $ref: "qn-schema:objects/objects.yaml#/components/schemas/Status"
+        exp_id:
+          type: string
+        result:
+          type: object
     CleanUp:
       title: cleanUp
       type: object
@@ -302,8 +341,8 @@ components:
       properties:
         status:
           $ref: "qn-schema:objects/objects.yaml#/components/schemas/Status"
-    StartResident:
-      title: startResident
+    Pause:
+      title: pause
       type: object
       required:
       - cmd
@@ -318,31 +357,29 @@ components:
           type: object
           required:
           - exp_id
-          - expName
+          - epoch
           properties:
             exp_id:
               type: string
-            expName:
-              type: string
-            className:
-              type: string
-            parameters:
-              type: array
-              items:
-                $ref: "qn-schema:objects/objects.yaml#/components/schemas/Parameter"
-    StartResidentResponse:
-      title: startResidentResponse
+            epoch:
+              type: integer
+            release_slots:
+              type: boolean
+    PauseResponse:
+      title: pauseResponse
       type: object
       required:
       - status
-      - expid
+      - exp_id
       properties:
         status:
           $ref: "qn-schema:objects/objects.yaml#/components/schemas/Status"
-        expid:
+        exp_id:
           type: string
-    CheckResident:
-      title: checkResident
+        state:
+          type: object
+    Resume:
+      title: resume
       type: object
       required:
       - cmd
@@ -357,49 +394,29 @@ components:
           type: object
           required:
           - exp_id
+          - epoch
+          - resume_t0_ts
           properties:
             exp_id:
               type: string
-    CheckResidentResponse:
-      title: checkResidentResponse
+            epoch:
+              type: integer
+            resume_t0_ts:
+              type: number
+            expires_at_ts:
+              type: number
+    ResumeResponse:
+      title: resumeResponse
       type: object
       required:
       - status
-      - result
+      - exp_id
       properties:
         status:
           $ref: "qn-schema:objects/objects.yaml#/components/schemas/Status"
-        result:
-          type: object
-    StopResident:
-      title: stopResident
-      type: object
-      required:
-      - cmd
-      - agentId
-      - payload
-      properties:
-        cmd:
+        exp_id:
           type: string
-        agentId:
-          type: string
-        payload:
-          type: object
-          required:
-          - exp_id
-          properties:
-            exp_id:
-              type: string
-    StopResidentResponse:
-      title: stopResidentResponse
-      type: object
-      required:
-      - status
-      - result
-      properties:
-        status:
-          $ref: "qn-schema:objects/objects.yaml#/components/schemas/Status"
-        result:
+        state:
           type: object
     ExperimentRecord:
       title: experimentRecord

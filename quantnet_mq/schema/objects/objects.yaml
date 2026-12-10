@@ -395,21 +395,31 @@ components:
       properties:
         duration_sec:
           type: number
+          minimum: 0.1
         interval_sec:
           type: number
+          minimum: 0.1
         max_iterations:
           type: integer
+          minimum: 1
         on_out_of_spec:
           type: string
           enum:
             - pause
             - continue
             - fail
+          default: pause
         execution_mode:
           type: string
           enum:
             - periodic_burst
             - continuous_resident
+        pause_extends_duration:
+          type: boolean
+          default: true
+        yield_nodes_on_pause:
+          type: boolean
+          default: false
         tick_ttl_sec:
           type: integer
           minimum: 0
