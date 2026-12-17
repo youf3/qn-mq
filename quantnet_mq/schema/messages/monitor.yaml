@@ -37,6 +37,7 @@ components:
             - agentTaskSchedulerTask
             - agentTaskResult
             - linkStateUpdate
+            - linkCalibrationState
             - experimentTick
             - agentExperimentTick
         value:

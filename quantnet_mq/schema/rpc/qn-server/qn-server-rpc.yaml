@@ -186,6 +186,16 @@ components:
                   type: number
                 cal_light:
                   type: string
+                periodicity_sec:
+                  type: number
+                early_shift_sec:
+                  type: number
+                max_delay_sec:
+                  type: number
+                duration_sec:
+                  type: number
+                in_band:
+                  type: boolean
     CalibrationResponse:
       title:  agentCalibrationResponse
       type: object

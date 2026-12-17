@@ -53,5 +53,6 @@ class EventType(str, Enum):
     AGENT_TASK_SCHEDULER_TASK = "agentTaskSchedulerTask"
     AGENT_TASK_RESULT = "agentTaskResult"
     LINK_STATE_UPDATE = "linkStateUpdate"
+    LINK_CALIBRATION_STATE = "linkCalibrationState"
     EXPERIMENT_TICK = "experimentTick"
     AGENT_EXPERIMENT_TICK = "agentExperimentTick"

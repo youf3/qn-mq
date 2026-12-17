@@ -35,15 +35,12 @@ components:
           type: object
           required:
             - startTime
-            - slotSize
-            - numSlots
+            - endTime
           properties:
             startTime:
               type: number
-            slotSize: 
+            endTime:
               type: number
-            numSlots: 
-              type: integer
     GetScheduleResponse:
       title: getScheduleResponse
       type: object

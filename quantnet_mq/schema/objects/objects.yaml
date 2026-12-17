@@ -346,11 +346,23 @@ components:
     Schedule:
       title: Schedule
       type: object
-      required: 
-        - timeslots
+      required:
+        - startTime
+        - endTime
+        - freeIntervals
       properties:
-        timeslots:
-          type: string
+        startTime:
+          type: number
+        endTime:
+          type: number
+        freeIntervals:
+          type: array
+          items:
+            type: array
+            minItems: 2
+            maxItems: 2
+            items:
+              type: number
     Parameter:
       title: Parameter
       type: object
@@ -395,11 +407,17 @@ components:
       properties:
         duration_sec:
           type: number
-          minimum: 0.1
+          minimum: 0.005
         interval_sec:
           type: number
-          minimum: 0.1
+          minimum: 0.005
         max_iterations:
+          type: integer
+          minimum: 1
+        micro_interval_us:
+          type: number
+          minimum: 0.001
+        micro_pulses:
           type: integer
           minimum: 1
         on_out_of_spec:
@@ -408,6 +426,12 @@ components:
             - pause
             - continue
             - fail
+          default: pause
+        on_link_calibration:
+          type: string
+          enum:
+            - pause
+            - reject
           default: pause
         execution_mode:
           type: string

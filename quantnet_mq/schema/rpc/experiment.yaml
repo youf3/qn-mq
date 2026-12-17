@@ -113,8 +113,8 @@ components:
               # - $ref: "#/components/schemas/Parameter"
             exp_id:
               type: string
-            timeslotBase:
-              type: number
+            out_of_band:
+              type: boolean
             allocations:
               type: array
               items:
@@ -131,10 +131,10 @@ components:
                     type: array
                     items:
                       $ref: "qn-schema:objects/objects.yaml#/components/schemas/Parameter"
-                  timeSlot:
-                    type: array
-                    items:
-                      type: integer
+                  startTime:
+                    type: number
+                  durationSec:
+                    type: number
             schedule:
               type: object
               required:
@@ -156,6 +156,12 @@ components:
                   type: number
                 max_iterations:
                   type: integer
+                micro_interval_us:
+                  type: number
+                  minimum: 0.001
+                micro_pulses:
+                  type: integer
+                  minimum: 1
                 epoch:
                   type: integer
                 start_k:
